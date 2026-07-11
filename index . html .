@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .gif-container img {
+            max-width: 200px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            height: 150px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s ease, font-size 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4cd137;
+            color: white;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #e84118;
+            color: white;
+            position: absolute;
+        }
+
+        .success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="proposal-box">
+        <div class="gif-container">
+            <!-- You can swap this GIF URL with any cute sleeping/pleading cartoon bear or cat GIF -->
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2JkNXd5Z3B0MnB0bDR3b3g0b25xcm84dHd5Nm10Y3R1dXoxczJ4ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute cartoon">
+        </div>
+        <h1 id="question">Will you be my girlfriend? App? 🥺</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="success-box" class="success-screen">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW51ODN1NHd5ZHBsOHJ4ODN5dTl1ZXd5Nm10Y3R1dXoxczJ4ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/26vUxJ9qbxm_d9ACY/giphy.gif" alt="Celebration cartoon">
+        <h1 style="color: #d63384;">Yay! I knew you'd say yes! ❤️</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const proposalBox = document.getElementById('proposal-box');
+        const successBox = document.getElementById('success-box');
+        const question = document.getElementById('question');
+
+        let yesSize = 1.2; // Starting font size in rem
+        let paddingX = 30;
+        let paddingY = 15;
+
+        // Function to handle what happens when they try to click/hover "No"
+        function moveNoButton() {
+            // 1. Make the "Yes" button bigger
+            yesSize += 0.4;
+            paddingX += 15;
+            paddingY += 8;
+            yesBtn.style.fontSize = `${yesSize}rem`;
+            yesBtn.style.padding = `${paddingY}px ${paddingX}px`;
+
+            // 2. Teleport the "No" button to a random spot nearby
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        // Trigger on both hover (desktop) and tap/click (mobile)
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents double firing on mobile
+            moveNoButton();
+        });
+
+        // When they finally click Yes
+        yesBtn.addEventListener('click', () => {
+            proposalBox.style.display = 'none';
+            successBox.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
